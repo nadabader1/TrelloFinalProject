@@ -14,4 +14,17 @@
 // ***********************************************************
 
 // Import commands.js using ES2015 syntax:
+// import './commands'
 import './commands'
+
+Cypress.on('uncaught:exception', (err, runnable) => {
+  if (err.message.includes("Cannot read properties of null")) {
+    return false
+  }
+
+  if (err.message.includes("postMessage")) {
+    return false
+  }
+
+  return true
+})
